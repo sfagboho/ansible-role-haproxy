@@ -48,7 +48,8 @@ backend {{ haproxy_backend_name }}
     balance {{ haproxy_backend_balance_method }}
     option forwardfor
 {% if haproxy_backend_httpchk != '' %}
-    option httpchk {{ haproxy_backend_httpchk }}
+    option httpchk
+    http-check send {{ haproxy_backend_httpchk }}
 {% endif %}
     cookie SERVERID insert indirect
 {% for backend in haproxy_backend_servers %}
